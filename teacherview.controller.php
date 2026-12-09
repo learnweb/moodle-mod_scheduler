@@ -190,6 +190,60 @@ function scheduler_action_doaddsession($scheduler, $formdata, moodle_url $return
 }
 
 /**
+ * Validate requested message recipients against the current teacher's access.
+ *
+ * @param \mod_scheduler\model\Scheduler $scheduler
+ * @param array $recipientids
+ * @return array
+ * @throws coding_exception
+ * @throws moodle_exception
+ * @throws required_capability_exception
+ */
+function scheduler_get_message_recipients(\mod_scheduler\model\Scheduler $scheduler, array $recipientids) {
+    global $USER;
+
+    $context = $scheduler->get_context();
+
+    if (!has_capability('mod/scheduler:manageallappointments', $context)) {
+        require_capability('mod/scheduler:manage', $context);
+    }
+
+    $cm = $scheduler->get_cm();
+    $groupfilter = 0;
+
+    if (groups_get_activity_groupmode($cm) && !has_capability('moodle/site:accessallgroups', $context)) {
+        $allowedgroups = groups_get_all_groups($cm->course, $USER->id, $cm->groupingid);
+
+        $groupfilter = array_keys($allowedgroups);
+    }
+
+    // An empty group list means no access and not all students.
+    $allowedstudents = ($groupfilter === [])
+            ? []
+            : $scheduler->get_available_students($groupfilter);
+
+    $recipients = [];
+
+    foreach ($recipientids as $recipientid) {
+        $recipientid = (int) $recipientid;
+        $student = $allowedstudents[$recipientid] ?? null;
+
+        if (!$student || !empty($student->deleted) || !empty($student->suspended)) {
+            throw new \moodle_exception(
+                    'nopermissions',
+                    'error',
+                    '',
+                    get_string('sendmessage', 'scheduler')
+            );
+        }
+        $recipients[$recipientid] = $student;
+    }
+    return $recipients;
+}
+
+
+
+/**
  * Send a message (confirmed action) after filling the message form
  *
  * @param \mod_scheduler\model\scheduler $scheduler
@@ -202,7 +256,12 @@ function scheduler_action_dosendmessage($scheduler, $formdata, $returnurl) {
 
     $data = (object) $formdata;
 
-    $recipients = $data->recipient;
+    require_sesskey();
+
+    $selectedids = array_keys(array_filter((array) ($data->recipient ?? [])));
+    $validatedrecipients = scheduler_get_message_recipients($scheduler, $selectedids);
+    $recipients = array_fill_keys(array_keys($validatedrecipients), 1);
+
     if ($data->copytomyself) {
         $recipients[$USER->id] = 1;
     }
