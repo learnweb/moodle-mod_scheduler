@@ -71,6 +71,8 @@ class external extends external_api
      * @throws restricted_context_exception
      */
     public static function studentid($query, $scheduler, $groupids) {
+        global $USER;
+
         $params = external_api::validate_parameters(self::studentid_parameters(), [
             'query' => $query,
             'scheduler' => $scheduler,
@@ -81,7 +83,29 @@ class external extends external_api
         $groupids = $params['groupids'];
 
         $scheduler = scheduler::load_by_id($scheduler);
-        $availablestudents = $scheduler->get_available_students();
+        $context = $scheduler->get_context();
+
+        //Validate access.
+        self::validate_context($context);
+
+        if (!has_capability('mod/scheduler:manageallappointments', $context)) {
+            require_capability('mod/scheduler:manage', $context);
+        }
+
+        $cm = $scheduler->get_cm();
+        $groupfilter = 0;
+
+        if (groups_get_activity_groupmode($cm) && !has_capability('moodle/site:accessallgroups', $context)) {
+            $allowedgroups = groups_get_all_groups($cm->course, $USER->id, $cm->groupingid);
+
+            if (empty($allowedgroups)) {
+                return [];
+            }
+
+            $groupfilter = array_keys($allowedgroups);
+        }
+
+        $availablestudents = $scheduler->get_available_students($groupfilter);
 
         $students = [];
         $i = 0;
