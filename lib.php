@@ -757,6 +757,11 @@ function scheduler_pluginfile(
         return false;
     }
 
+    // Attachments uploaded by students must be downloaded first.
+    if ($filearea === 'studentfiles') {
+        $forcedownload = true;
+    }
+
     send_stored_file($file, 0, 0, $forcedownload, $options);
 }
 
