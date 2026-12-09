@@ -757,7 +757,8 @@ function scheduler_pluginfile(
         return false;
     }
 
-    send_stored_file($file, 0, 0, $forcedownload, $options);
+    // Force downloads for files from the scheduler file areas.
+    send_stored_file($file, 0, 0, true, $options);
 }
 
 /**

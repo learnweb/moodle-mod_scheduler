@@ -1,6 +1,14 @@
 CHANGELOG
 =========
 
+Changes in v5.2-r3
+----------------------------------
+
+- Added activity access, teacher permission, and group checks to student lookups.
+- Restricted message recipients to eligible students within the sender's permitted groups.
+- Revalidated recipient permissions before sending messages.
+- Forced downloads for files served from Scheduler file areas.
+
 Changes in v5.2-r2
 ----------------------------------
 

@@ -386,7 +386,7 @@ if ($action == 'sendmessage') {
         $templatedata['body'] = scheduler_messenger::compile_mail_template($template, 'html', $vars);
     }
 
-    $templatedata['recipients'] = $DB->get_records_list('user', 'id', explode(',', $recipientids), 'lastname,firstname');
+    $templatedata['recipients'] = scheduler_get_message_recipients($scheduler, explode(',', $recipientids));
 
     $mform = new scheduler_message_form($actionurl, $scheduler, $templatedata);
 
