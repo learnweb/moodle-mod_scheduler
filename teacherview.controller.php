@@ -230,10 +230,10 @@ function scheduler_get_message_recipients(\mod_scheduler\model\Scheduler $schedu
 
         if (!$student || !empty($student->deleted) || !empty($student->suspended)) {
             throw new \moodle_exception(
-                    'nopermissions',
-                    'error',
-                    '',
-                    get_string('sendmessage', 'scheduler')
+                'nopermissions',
+                'error',
+                '',
+                get_string('sendmessage', 'scheduler')
             );
         }
         $recipients[$recipientid] = $student;

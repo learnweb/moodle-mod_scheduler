@@ -85,7 +85,7 @@ class external extends external_api
         $scheduler = scheduler::load_by_id($scheduler);
         $context = $scheduler->get_context();
 
-        //Validate access.
+        // Validate access.
         self::validate_context($context);
 
         if (!has_capability('mod/scheduler:manageallappointments', $context)) {
