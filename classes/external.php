@@ -26,13 +26,11 @@ namespace mod_scheduler;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once("$CFG->libdir/externallib.php");
-
-use external_api;
-use external_function_parameters;
-use external_value;
-use external_single_structure;
-use external_multiple_structure;
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_value;
+use core_external\external_single_structure;
+use core_external\external_multiple_structure;
 
 use mod_scheduler\model\scheduler;
 
@@ -68,7 +66,7 @@ class external extends external_api
      * @throws required_capability_exception
      * @throws dml_exception
      * @throws invalid_parameter_exception
-     * @throws restricted_context_exception
+     * @throws \core_external\restricted_context_exception
      */
     public static function studentid($query, $scheduler, $groupids) {
         global $USER;
@@ -125,7 +123,7 @@ class external extends external_api
      * Parameter description for get_users().
      *
      * @since Moodle 3.5
-     * @return external_description
+     * @return external_multiple_structure
      * @throws coding_exception
      */
     public static function studentid_returns() {
