@@ -58,7 +58,7 @@ div .path-mod-scheduler .appointmentnote {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    background-color: #eee;
+    background-color: var(--mds-bg-surface-strong, #eee);
     padding: 0.5em;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
@@ -124,7 +124,7 @@ body.path-mod-scheduler.jsenabled  input.studentselectsubmit {
 .path-mod-scheduler .maildisplay {
     margin-left: auto;
     margin-right: auto;
-    background: #eee;
+    background: var(--mds-bg-surface-strong, #eee);
     text-align: center;
 }
 
