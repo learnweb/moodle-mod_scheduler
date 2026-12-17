@@ -34,6 +34,8 @@ use mod_scheduler\privacy\provider;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\writer;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
 
@@ -43,7 +45,10 @@ require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
  * @group      mod_scheduler
  * @copyright  2018 Henning Bostelmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_scheduler\privacy\provider
  */
+#[CoversClass(provider::class)]
+#[Group('mod_scheduler')]
 final class privacy_test extends provider_testcase
 {
     /**
@@ -156,7 +161,6 @@ final class privacy_test extends provider_testcase
     /**
      * Test getting the contexts for a user.
      *
-     * @covers \mod_scheduler\privacy\provider::get_contexts_for_userid
      */
     public function test_get_contexts_for_userid(): void {
 
@@ -168,7 +172,6 @@ final class privacy_test extends provider_testcase
     /**
      * Test getting the users within a context.
      *
-     * @covers \mod_scheduler\privacy\provider::get_users_in_context
      */
     public function test_get_users_in_context(): void {
         global $DB;
@@ -190,7 +193,6 @@ final class privacy_test extends provider_testcase
     /**
      * Export test for teacher data.
      *
-     * @covers \mod_scheduler\privacy\provider::export_user_data
      */
     public function test_export_teacher_data(): void {
         global $DB;
@@ -207,7 +209,6 @@ final class privacy_test extends provider_testcase
     /**
      * Export test for student1's data.
      *
-     * @covers \mod_scheduler\privacy\provider::export_user_data
      */
     public function test_export_user_data1(): void {
 
@@ -222,7 +223,6 @@ final class privacy_test extends provider_testcase
     /**
      * Test for delete_data_for_all_users_in_context().
      *
-     * @covers \mod_scheduler\privacy\provider::delete_data_for_all_users_in_context
      */
     public function test_delete_data_for_all_users_in_context(): void {
         provider::delete_data_for_all_users_in_context($this->context);
@@ -235,7 +235,6 @@ final class privacy_test extends provider_testcase
     /**
      * Test for delete_data_for_user().
      *
-     * @covers \mod_scheduler\privacy\provider::delete_data_for_user
      */
     public function test_delete_data_for_user(): void {
         $appctx = new approved_contextlist($this->student1, 'mod_scheduler', [$this->context->id]);
@@ -248,7 +247,6 @@ final class privacy_test extends provider_testcase
     /**
      * Test for delete_data_for_users().
      *
-     * @covers \mod_scheduler\privacy\provider::delete_data_for_users
      */
     public function test_delete_data_for_users(): void {
         $component = 'mod_scheduler';

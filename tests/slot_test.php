@@ -28,6 +28,9 @@ defined('MOODLE_INTERNAL') || die();
 
 use mod_scheduler\model\scheduler;
 use mod_scheduler\model\slot;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\Group;
 
 global $CFG;
 require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
@@ -38,7 +41,24 @@ require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
  * @group      mod_scheduler
  * @copyright  2014 Henning Bostelmann and others (see README.txt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_scheduler\model\scheduler
+ * @covers \mod_scheduler\model\slot
+ * @covers \mod_scheduler\course_group_helper
+ * @covers \mod_scheduler\observer
+ * @covers \mod_scheduler\event\booking_added
+ * @covers \mod_scheduler\event\booking_removed
+ * @covers \mod_scheduler\event\slot_added
+ * @covers ::scheduler_create_coursegroup
  */
+#[CoversClass(scheduler::class)]
+#[CoversClass(slot::class)]
+#[CoversClass(course_group_helper::class)]
+#[CoversClass(observer::class)]
+#[CoversClass(\mod_scheduler\event\booking_added::class)]
+#[CoversClass(\mod_scheduler\event\booking_removed::class)]
+#[CoversClass(\mod_scheduler\event\slot_added::class)]
+#[CoversFunction('scheduler_create_coursegroup')]
+#[Group('mod_scheduler')]
 final class slot_test extends \advanced_testcase
 {
     /**
@@ -137,7 +157,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test creating a slot with appointments
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_create(): void {
 
@@ -168,7 +187,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test deleting a slot and associated data
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_delete(): void {
 
@@ -197,7 +215,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test adding an appointment to a slot.
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_add_appointment(): void {
 
@@ -221,7 +238,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test removing an appointment from a slot.
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_remove_appointment(): void {
 
@@ -245,7 +261,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test presence or absence of event records when appointments are modified.
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_calendar_events(): void {
         global $DB;
@@ -297,7 +312,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test that attended appointments are removed from calendars by default.
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_attended_appointments_are_removed_from_calendar_by_default(): void {
 
@@ -317,7 +331,6 @@ final class slot_test extends \advanced_testcase
     /**
      * Test that attended appointments remain visible in calendars.
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_attended_appointments_keep_calendar_events(): void {
 
@@ -341,7 +354,6 @@ final class slot_test extends \advanced_testcase
      * @return void
      * @throws \dml_exception
      * @throws \moodle_exception
-     * @covers ::scheduler_create_coursegroup
      */
     public function test_creates_coursegroup(): void {
         global $DB;
@@ -376,13 +388,6 @@ final class slot_test extends \advanced_testcase
      *
      * @return void
      * @throws \dml_exception
-     * @covers \mod_scheduler\course_group_helper::add_booked_students
-     * @covers \mod_scheduler\course_group_helper::remove_booked_students
-     * @covers \mod_scheduler\event\booking_added::create_from_slot
-     * @covers \mod_scheduler\event\booking_removed::create_from_slot
-     * @covers \mod_scheduler\observer::booking_added
-     * @covers \mod_scheduler\observer::booking_removed
-     * @covers \mod_scheduler\model\slot::delete
      */
     public function test_cancellation_and_slot_deletion_group_memberships(): void {
         global $DB;
@@ -436,9 +441,6 @@ final class slot_test extends \advanced_testcase
      * @return void
      * @throws \coding_exception
      * @throws \dml_exception
-     * @covers ::scheduler_create_coursegroup
-     * @covers \mod_scheduler\event\slot_added::create_from_slot
-     * @covers \mod_scheduler\observer::slot_added
      */
     public function test_slot_added_event_creates_coursegroup(): void {
         global $DB;
@@ -466,9 +468,6 @@ final class slot_test extends \advanced_testcase
      * @return void
      * @throws \coding_exception
      * @throws \dml_exception
-     * @covers \mod_scheduler\course_group_helper::add_booked_students
-     * @covers \mod_scheduler\event\booking_added::create_from_slot
-     * @covers \mod_scheduler\observer::booking_added
      */
     public function test_group_bookings_does_not_create_coursegroup(): void {
         global $DB;
