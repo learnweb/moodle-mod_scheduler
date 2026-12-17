@@ -181,11 +181,15 @@ class behat_mod_scheduler extends behat_base
      */
     public function i_click_on_item_in_the_nth_autocomplete_list($item, $listnumber) {
 
-        $downarrowtarget = "(//span[contains(@class,'form-autocomplete-downarrow')])[$listnumber]";
-        $this->execute('behat_general::i_click_on', [$downarrowtarget, 'xpath_element']);
+        $fieldxpath = "(//input[@data-fieldtype='autocomplete'])[" . (int)$listnumber . "]";
+        $field = $this->find('xpath', $fieldxpath);
 
-        $xpathtarget = "(//descendant::ul[@class='form-autocomplete-suggestions'][$listnumber]//"
-                       . "*[contains(concat('|', string(.), '|'),'|$item|')])";
-        $this->execute('behat_general::i_click_on', [$xpathtarget, 'xpath_element']);
+        $this->execute_js_on_node(
+                $field,
+                '{{ELEMENT}}.scrollIntoView({behavior: "instant", block: "center", inline: "nearest"});'
+        );
+        $this->wait_for_pending_js();
+
+        $this->execute('behat_forms::i_set_the_field_with_xpath_to', [$fieldxpath, $item]);
     }
 }
