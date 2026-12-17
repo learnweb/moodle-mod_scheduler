@@ -185,8 +185,8 @@ class behat_mod_scheduler extends behat_base
         $field = $this->find('xpath', $fieldxpath);
 
         $this->execute_js_on_node(
-                $field,
-                '{{ELEMENT}}.scrollIntoView({behavior: "instant", block: "center", inline: "nearest"});'
+            $field,
+            '{{ELEMENT}}.scrollIntoView({behavior: "instant", block: "center", inline: "nearest"});'
         );
         $this->wait_for_pending_js();
 
