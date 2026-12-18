@@ -1,9 +1,9 @@
 .path-mod-scheduler .timelabel {
-    color: #808080;
+    color: var(--bs-secondary-color);
 }
 
 .path-mod-scheduler .attended {
-    color: green;
+    color: var(--bs-success);
 }
 
 .path-mod-scheduler div.otherstudent.highlight {
@@ -11,16 +11,16 @@
 }
 
 .path-mod-scheduler div.slotnotes {
-    background-color: #e8e9ee;
-    border: solid 1px #a7abbe;
+    background-color: var(--bs-secondary-bg-subtle);
+    border: solid 1px var(--bs-border-color);
     font-size: 0.9em;
     padding: 2px;
     margin: 1px;
 }
 
 div .path-mod-scheduler .appointmentnote {
-    background-color: #e7efe7;
-    border: solid 1px #a0c5a4;
+    background-color: var(--bs-success-bg-subtle);
+    border: solid 1px var(--bs-success-border-subtle);
     font-size: 0.9em;
     padding: 2px;
     margin: 1px;
@@ -58,7 +58,7 @@ div .path-mod-scheduler .appointmentnote {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    background-color: #eee;
+    background-color: var(--bs-secondary-bg);
     padding: 0.5em;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
@@ -124,7 +124,7 @@ body.path-mod-scheduler.jsenabled  input.studentselectsubmit {
 .path-mod-scheduler .maildisplay {
     margin-left: auto;
     margin-right: auto;
-    background: #eee;
+    background: var(--bs-secondary-bg);
     text-align: center;
 }
 
@@ -157,13 +157,15 @@ body.path-mod-scheduler.jsenabled  input.studentselectsubmit {
 }
 
 .path-mod-scheduler div.actionmessage.success {
-    background-color: #96fca6;
-    border-color: #14fa34;
+    color: var(--bs-success-text-emphasis);
+    background-color: var(--bs-success-bg-subtle);
+    border-color: var(--bs-success-border-subtle);
 }
 
 .path-mod-scheduler div.actionmessage.error {
-    background-color: #ffb2b8;
-    border-color: #f40000;
+    color: var(--bs-danger-text-emphasis);
+    background-color: var(--bs-danger-bg-subtle);
+    border-color: var(--bs-danger-border-subtle);
 }
 
 .path-mod-scheduler div.totalgrade {
