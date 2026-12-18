@@ -1,6 +1,14 @@
 CHANGELOG
 =========
 
+Changes in v5.3-r1
+----------------------------------
+
+- Added Moodle 5.3 CI coverage
+- Migrated external API imports
+- Fixed compatibility with dark-mode
+- Updated PHPUnit metadata
+
 Changes in v5.2-r3
 ----------------------------------
 

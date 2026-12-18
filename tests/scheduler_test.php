@@ -29,6 +29,10 @@ defined('MOODLE_INTERNAL') || die();
 use mod_scheduler\model\scheduler;
 use mod_scheduler\model\slot;
 use mod_scheduler\model\appointment;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 global $CFG;
 require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
@@ -39,7 +43,12 @@ require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
  * @group mod_scheduler
  * @copyright  2011 Henning Bostelmann and others (see README.txt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_scheduler\model\scheduler
+ * @covers \mod_scheduler\dates
  */
+#[CoversClass(scheduler::class)]
+#[CoversClass(dates::class)]
+#[Group('mod_scheduler')]
 final class scheduler_test extends \advanced_testcase
 {
     /**
@@ -136,7 +145,6 @@ final class scheduler_test extends \advanced_testcase
     /**
      * Test a scheduler instance
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_coursemodule_id
      */
     public function test_scheduler(): void {
         global $DB;
@@ -151,7 +159,6 @@ final class scheduler_test extends \advanced_testcase
     /**
      * Test the loading of slots
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_coursemodule_id
      */
     public function test_load_slots(): void {
         global $DB;
@@ -200,7 +207,6 @@ final class scheduler_test extends \advanced_testcase
     /**
      * Test adding slots to a scheduler
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_coursemodule_id
      */
     public function test_add_slot(): void {
 
@@ -220,7 +226,6 @@ final class scheduler_test extends \advanced_testcase
     /**
      * Test deleting a scheduler
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     public function test_delete_scheduler(): void {
 
@@ -313,6 +318,7 @@ final class scheduler_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_load_slot_timing(): void {
 
         global $DB;
@@ -425,8 +431,8 @@ final class scheduler_test extends \advanced_testcase
      * @throws \core\exception\coding_exception
      * @throws \dml_exception
      * @dataProvider booking_dates_provider
-     * @covers \mod_scheduler\dates::get_dates
      */
+    #[DataProvider('booking_dates_provider')]
     public function test_booking_dates(
         int $bookingstart,
         int $bookingend,
@@ -461,7 +467,6 @@ final class scheduler_test extends \advanced_testcase
      * @param int $schedid scheduler id
      * @param int $studentid student id
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_id
      */
     private function assert_bookable_appointments(
         $expectedwithchangeables,
@@ -560,6 +565,7 @@ final class scheduler_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_bookable_appointments(): void {
 
         $studid = $this->create_student();
@@ -608,9 +614,6 @@ final class scheduler_test extends \advanced_testcase
     /**
      * Test the booking period methods.
      *
-     * @covers \mod_scheduler\model\scheduler::has_booking_started
-     * @covers \mod_scheduler\model\scheduler::has_booking_ended
-     * @covers \mod_scheduler\model\scheduler::is_booking_open
      */
     public function test_booking_period(): void {
         global $DB;
@@ -698,6 +701,7 @@ final class scheduler_test extends \advanced_testcase
      * @throws \dml_exception
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_slot_inherits_visibility_from_scheduler(): void {
         global $DB;
 
@@ -723,8 +727,6 @@ final class scheduler_test extends \advanced_testcase
      *
      * @return void
      * @throws \coding_exception
-     * @covers \mod_scheduler\model\scheduler::has_slots_booked_for_group
-     * @covers \mod_scheduler\model\scheduler::get_groups_for_scheduling
      */
     public function test_has_slots_booked_for_group(): void {
         $student1 = $this->create_student();

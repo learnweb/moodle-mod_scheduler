@@ -16,13 +16,23 @@
 
 namespace mod_scheduler;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Unit tests for scheduler activity duplication.
  *
  * @package    mod_scheduler
  * @copyright  2011 Henning Bostelmann and others (see README.txt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @group mod_scheduler
+ * @covers \backup_scheduler_activity_structure_step
+ * @covers \restore_scheduler_activity_structure_step
  */
+#[CoversClass(\backup_scheduler_activity_structure_step::class)]
+#[CoversClass(\restore_scheduler_activity_structure_step::class)]
+#[Group('mod_scheduler')]
 final class backup_restore_test extends \advanced_testcase {
     /**
      * Load the backup and restore infrastructure.
@@ -59,8 +69,6 @@ final class backup_restore_test extends \advanced_testcase {
      * @param int $exclusivity
      * @param bool $expectnewgroup
      *
-     * @covers \backup_scheduler_activity_structure_step
-     * @covers \restore_scheduler_activity_structure_step
      * @return void
      * @throws \dml_exception
      *
@@ -69,6 +77,7 @@ final class backup_restore_test extends \advanced_testcase {
      * @throws \core\exception\coding_exception
      * @throws \core\exception\moodle_exception
      */
+    #[DataProvider('duplicate_group_settings_provider')]
     public function test_duplicate_with_copying_slots(
         int $groupcreation,
         int $exclusivity,

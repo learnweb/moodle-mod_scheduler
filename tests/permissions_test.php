@@ -29,6 +29,8 @@ defined('MOODLE_INTERNAL') || die();
 use mod_scheduler\model\scheduler;
 use mod_scheduler\model\slot;
 use mod_scheduler\permission\scheduler_permissions;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\Group;
 
 global $CFG;
 require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
@@ -40,6 +42,7 @@ require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
  * @copyright  2019 Henning Bostelmann and others (see README.txt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[Group('mod_scheduler')]
 final class permissions_test extends \advanced_testcase
 {
     /**
@@ -156,6 +159,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_teacher_can_see_slot(): void {
 
         // Editing teacher sees all slots.
@@ -188,6 +192,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_can_edit_slot(): void {
 
         // Editing teacher can edit all slots.
@@ -220,6 +225,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_can_edit_own_slots(): void {
 
         // Both teachers can edit their own slots.
@@ -240,6 +246,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_can_edit_all_slots(): void {
 
         // Editing teachers can edit all slots.
@@ -260,6 +267,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_can_see_all_slots(): void {
 
         // Editing teachers can see all slots.
@@ -284,6 +292,7 @@ final class permissions_test extends \advanced_testcase
      *
      * @coversNothing
      */
+    #[CoversNothing]
     public function test_can_see_appointment(): void {
 
         // Editing teacher can all appointments.

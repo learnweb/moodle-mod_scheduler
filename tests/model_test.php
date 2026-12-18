@@ -28,6 +28,8 @@ defined('MOODLE_INTERNAL') || die();
 
 use mod_scheduler\model\scheduler;
 use mod_scheduler\model\appointment_factory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 global $CFG;
 require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
@@ -38,7 +40,10 @@ require_once($CFG->dirroot . '/mod/scheduler/locallib.php');
  * @group mod_scheduler
  * @copyright  2014 Henning Bostelmann and others (see README.txt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_scheduler\model\scheduler
  */
+#[CoversClass(scheduler::class)]
+#[Group('mod_scheduler')]
 final class model_test extends \advanced_testcase
 {
     /**
@@ -95,7 +100,6 @@ final class model_test extends \advanced_testcase
     /**
      * Test loading a scheduler instance from the database
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_coursemodule_id
      */
     public function test_scheduler(): void {
         global $DB;
@@ -111,7 +115,6 @@ final class model_test extends \advanced_testcase
      * Test the "appointment" data object
      * (basic functionality, with minimal reference to slots)
      *
-     * @covers \mod_scheduler\model\scheduler::load_by_coursemodule_id
      */
     public function test_appointment(): void {
 
