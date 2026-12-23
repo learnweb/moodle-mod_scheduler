@@ -889,7 +889,7 @@ class mod_scheduler_renderer extends plugin_renderer_base
         $table->align[] = 'center';
 
         $table->id = 'slotmanager';
-        $table->attributes['class'] = 'table generaltable table-reboot table-hover table-striped';
+        $table->attributes['class'] = 'table generaltable table-reboot table-hover table-striped mb-3';
         $table->data = [];
 
         $previousdate = '';
