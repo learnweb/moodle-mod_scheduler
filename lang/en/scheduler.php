@@ -336,6 +336,7 @@ $string['groupsession'] = 'Group session';
 $string['groupsize'] = 'Group size';
 $string['guardtime'] = 'Guard time';
 $string['guestscantdoanything'] = 'Guests can\'t do anything here.';
+$string['hideparticipants'] = 'Hide participants';
 $string['htmlformat'] = 'HTML';
 $string['howtoaddstudents'] = 'For adding students to a global scoped scheduler, use the role setting for the module.<br/>You may also use module role definitions to define the attenders of your students.';
 $string['ignoreconflicts'] = 'Ignore scheduling conflicts';
