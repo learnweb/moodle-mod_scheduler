@@ -23,8 +23,8 @@ Feature: Teacher can add slots to a scheduler activity
       | student3 | C1 | student |
       | student4 | C1 | student |
     And the following "activities" exist:
-      | activity  | name           | intro | course | idnumber   |
-      | scheduler | Test scheduler | n     | C1     | scheduler1 |
+      | activity  | name           | intro                 | course | idnumber   |
+      | scheduler | Test scheduler | Scheduler description | C1     | scheduler1 |
 
   Scenario: Teacher adds a single, empty slot to the scheduler
     When I am on the "scheduler1" Activity page logged in as teacher1
@@ -70,10 +70,11 @@ Feature: Teacher can add slots to a scheduler activity
     And I click on "Add slots" "link"
     And I follow "Add single slot"
     And I set the following fields to these values:
-      | starttime[day]   | 1         |
-      | starttime[month] | April     |
-      | starttime[year]  | 2050      |
-      | exclusivity      | 2         |
+      | starttime[day]      | ##tomorrow##%e## |
+      | starttime[month]    | ##tomorrow##%B## |
+      | starttime[year]     | ##tomorrow##%Y## |
+      | exclusivity         | 2                |
+      | appointmentlocation | Meeting room 1   |
     And I click on "Student 1" item in autocomplete list number 1
     And I click on "Add another student" "button"
     And I click on "Student 2" item in autocomplete list number 2
@@ -88,6 +89,15 @@ Feature: Teacher can add slots to a scheduler activity
     And I should see "Student 1"
     And I should see "Student 2"
     And I should see "Student 3"
+    And I log out
+    And I am on the "scheduler1" Activity page logged in as student1
+    And I should see "Meeting room 1"
+    And I am on homepage
+    And I follow "Full calendar"
+    And I click on "#calendarviewdropdown" "css_element"
+    And I click on "[data-view=upcoming]" "css_element" in the ".dropdown-menu.show" "css_element"
+    And I should see "Meeting with your Teacher, Teacher 1"
+    And I should see "Meeting room 1"
 
   Scenario: Teacher creates 10 slots at once
     When I log in as "teacher1"
