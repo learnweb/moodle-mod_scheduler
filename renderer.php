@@ -603,8 +603,14 @@ class mod_scheduler_renderer extends plugin_renderer_base
         $toggleid = html_writer::random_id('toggle');
 
         if ($studentlist->expandable && count($studentlist->students) > 0) {
-            $this->page->requires->js_call_amd('mod_scheduler/studentlist', 'init', [$toggleid, (bool) $studentlist->expanded]);
-            $alttext = get_string('showparticipants', 'scheduler');
+            $expandtext = get_string('showparticipants', 'scheduler');
+            $collapsetext = get_string('hideparticipants', 'scheduler');
+            $this->page->requires->js_call_amd(
+                    'mod_scheduler/studentlist',
+                    'init',
+                    [$toggleid, (bool) $studentlist->expanded, $expandtext, $collapsetext]
+            );
+            $alttext = $studentlist->expanded ? $collapsetext : $expandtext;
             $toggleicon = $studentlist->expanded
                     ? 't/expanded'
                     : 't/collapsed';
@@ -619,7 +625,7 @@ class mod_scheduler_renderer extends plugin_renderer_base
                 [
                             'id' => $toggleid,
                             'type' => 'button',
-                            'class' => 'studentlist-togglebutton btn btn-link p-0',
+                            'class' => 'studentlist-togglebutton btn btn-link p-0 mb-1',
                             'aria-expanded' => $studentlist->expanded ? 'true' : 'false',
                             'aria-controls' => 'list' . $toggleid,
                             'title' => $alttext,
@@ -889,7 +895,7 @@ class mod_scheduler_renderer extends plugin_renderer_base
         $table->align[] = 'center';
 
         $table->id = 'slotmanager';
-        $table->attributes['class'] = 'table generaltable table-reboot table-hover table-striped';
+        $table->attributes['class'] = 'table generaltable table-reboot table-hover table-striped mb-3';
         $table->data = [];
 
         $previousdate = '';

@@ -427,6 +427,7 @@ class slot extends mvc_child_record_model
         $baseevent->timestart = $this->starttime;
         $baseevent->timeduration = $this->duration * MINSECS;
         $baseevent->visible = 1;
+        $baseevent->location = $this->data->appointmentlocation ?? '';
 
         // Update student events.
 
