@@ -606,9 +606,9 @@ class mod_scheduler_renderer extends plugin_renderer_base
             $expandtext = get_string('showparticipants', 'scheduler');
             $collapsetext = get_string('hideparticipants', 'scheduler');
             $this->page->requires->js_call_amd(
-                    'mod_scheduler/studentlist',
-                    'init',
-                    [$toggleid, (bool) $studentlist->expanded, $expandtext, $collapsetext]
+                'mod_scheduler/studentlist',
+                'init',
+                [$toggleid, (bool) $studentlist->expanded, $expandtext, $collapsetext]
             );
             $alttext = $studentlist->expanded ? $collapsetext : $expandtext;
             $toggleicon = $studentlist->expanded
