@@ -218,8 +218,7 @@ $string['confirmrevoke'] = 'Revoke all appointments in the current slot?';
 $string['conflictingslots'] = 'The slot on {$a} cannot be created due to conflicting slots:';
 $string['copytomyself'] = 'Send a copy to myself';
 $string['copyslotsonduplicate'] = 'Copy slots when duplicating.';
-$string['copyslotsonduplicate_help'] = 'If enabled, duplicating this scheduler activity also copies its existing slots.'
-. ' Bookings and personal appointment data are not copied.';
+$string['copyslotsonduplicate_help'] = 'If enabled, duplicating this scheduler activity also copies its existing slots. Bookings and personal appointment data are not copied.';
 $string['count_of_total_groups'] = '<strong>{$a->count}</strong> of {$a->total} groups';
 $string['course'] = 'Course';
 $string['coursegrouplocktimeout'] = 'The course group is currently being updated. Please try again.';
@@ -337,6 +336,7 @@ $string['groupsession'] = 'Group session';
 $string['groupsize'] = 'Group size';
 $string['guardtime'] = 'Guard time';
 $string['guestscantdoanything'] = 'Guests can\'t do anything here.';
+$string['hideparticipants'] = 'Hide participants';
 $string['htmlformat'] = 'HTML';
 $string['howtoaddstudents'] = 'For adding students to a global scoped scheduler, use the role setting for the module.<br/>You may also use module role definitions to define the attenders of your students.';
 $string['ignoreconflicts'] = 'Ignore scheduling conflicts';
